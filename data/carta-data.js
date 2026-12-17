@@ -24,7 +24,8 @@ window.CARTA = {
     lacteos: { es: "Lácteos", en: "Dairy" },
     gluten:  { es: "Gluten",  en: "Gluten" },
     soja:    { es: "Soja",    en: "Soy" },
-    huevo:   { es: "Huevo",   en: "Egg" }
+    huevo:   { es: "Huevo",   en: "Egg" },
+    moluscos: { es: "Moluscos", en: "Molluscs" }
   },
 
   categorias: [
@@ -137,9 +138,9 @@ window.CARTA = {
       grupos: [
         { nombre: { es: "Coctelería", en: "Cocktails" }, items: [
           { id: "chelada", foto: "assets/img/chelada.jpg", nombre: { es: "Chelada", en: "Chelada" },
-            desc: { es: "Cerveza bien fría con zumo de limón fresco y sal en el borde del vaso. Refrescante y cítrica, al estilo mexicano.", en: "Ice-cold beer with fresh lemon juice and a salted rim. Refreshing and citrusy, Mexican style." }, precio: 3.90 },
+            desc: { es: "Cerveza bien fría con zumo de lima fresca y sal en el borde del vaso. Refrescante y cítrica, al estilo mexicano.", en: "Ice-cold beer with fresh lime juice and a salted rim. Refreshing and citrusy, Mexican style." }, precio: 3.90, alergenos: ["gluten"] },
           { id: "michelada", foto: "assets/img/michelada.jpg", nombre: { es: "Michelada", en: "Michelada" },
-            desc: { es: "Cerveza bien fría con Clamato (tomate y almeja), salsas negras, salsa Valentina con un ligero toque picante, limón y sal. Escarchada con chamoy y Tajín. ¡Intensa y refrescante!", en: "Ice-cold beer with Clamato (tomato and clam), dark seasoning sauces, mildly spicy Valentina hot sauce, lemon and salt, with a chamoy and Tajín rim. Bold and refreshing!" }, precio: 4.50 },
+            desc: { es: "Cerveza bien fría con Clamato (tomate y almeja), salsas negras, salsa Valentina con un ligero toque picante, lima y sal. Escarchada con chamoy y Tajín. ¡Intensa y refrescante!", en: "Ice-cold beer with Clamato (tomato and clam), dark seasoning sauces, mildly spicy Valentina hot sauce, lime and salt, with a chamoy and Tajín rim. Bold and refreshing!" }, precio: 4.50, alergenos: ["gluten", "moluscos"] },
           { id: "margarita-clasica", foto: "assets/img/margarita-clasica.jpg", nombre: { es: "Margarita clásica", en: "Classic margarita" },
             desc: { es: "Nuestra receta propia: tequila con una mezcla de cítricos naturales (naranja, lima y limón) y el toque especial de La Ofrenda. Fresca, ácida y equilibrada.", en: "Our own recipe: tequila with a blend of natural citrus (orange, lime and lemon) and La Ofrenda's special touch. Fresh, tart and balanced." }, precio: 6.00, popular: true },
           { id: "margarita-tamarindo", foto: "assets/img/margarita-tamarindo.jpg", nombre: { es: "Margarita de tamarindo", en: "Tamarind margarita" },
