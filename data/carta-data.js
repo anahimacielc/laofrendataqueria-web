@@ -7,7 +7,7 @@
    ============================================================ */
 window.CARTA = {
   meta: {
-    actualizado: "2026-11-26",
+    actualizado: "2026-12-16",
     moneda: "EUR",
     // Horario del local (0 = domingo … 6 = sábado), hora de Valencia. Lo usa el selector de recogida de guisos.
     horario: { "0": ["13:30-16:00", "19:30-23:00"], "1": [], "2": [], "3": ["19:30-23:00"], "4": ["19:30-23:00"], "5": ["13:30-16:00", "19:30-23:00"], "6": ["13:30-16:00", "19:30-23:00"] },
@@ -136,10 +136,14 @@ window.CARTA = {
       id: "bebidas", nombre: { es: "Bebidas", en: "Drinks" },
       grupos: [
         { nombre: { es: "Coctelería", en: "Cocktails" }, items: [
-          { id: "chelada", foto: "assets/img/chelada.jpg", nombre: { es: "Chelada", en: "Chelada" }, precio: 3.90 },
-          { id: "michelada", foto: "assets/img/michelada.jpg", nombre: { es: "Michelada", en: "Michelada" }, precio: 4.50 },
-          { id: "margarita-clasica", foto: "assets/img/margarita-clasica.jpg", nombre: { es: "Margarita clásica", en: "Classic margarita" }, precio: 6.00, popular: true },
-          { id: "margarita-tamarindo", foto: "assets/img/margarita-tamarindo.jpg", nombre: { es: "Margarita de tamarindo", en: "Tamarind margarita" }, precio: 6.00 },
+          { id: "chelada", foto: "assets/img/chelada.jpg", nombre: { es: "Chelada", en: "Chelada" },
+            desc: { es: "Cerveza bien fría con zumo de limón fresco y sal en el borde del vaso. Refrescante y cítrica, al estilo mexicano.", en: "Ice-cold beer with fresh lemon juice and a salted rim. Refreshing and citrusy, Mexican style." }, precio: 3.90 },
+          { id: "michelada", foto: "assets/img/michelada.jpg", nombre: { es: "Michelada", en: "Michelada" },
+            desc: { es: "Cerveza bien fría con Clamato (tomate y almeja), salsas negras, salsa Valentina con un ligero toque picante, limón y sal. Escarchada con chamoy y Tajín. ¡Intensa y refrescante!", en: "Ice-cold beer with Clamato (tomato and clam), dark seasoning sauces, mildly spicy Valentina hot sauce, lemon and salt, with a chamoy and Tajín rim. Bold and refreshing!" }, precio: 4.50 },
+          { id: "margarita-clasica", foto: "assets/img/margarita-clasica.jpg", nombre: { es: "Margarita clásica", en: "Classic margarita" },
+            desc: { es: "Nuestra receta propia: tequila con una mezcla de cítricos naturales (naranja, lima y limón) y el toque especial de La Ofrenda. Fresca, ácida y equilibrada.", en: "Our own recipe: tequila with a blend of natural citrus (orange, lime and lemon) and La Ofrenda's special touch. Fresh, tart and balanced." }, precio: 6.00, popular: true },
+          { id: "margarita-tamarindo", foto: "assets/img/margarita-tamarindo.jpg", nombre: { es: "Margarita de tamarindo", en: "Tamarind margarita" },
+            desc: { es: "Nuestra margarita clásica con tamarindo, de sabor agridulce y ligeramente ácido. Refrescante, con el sello de La Ofrenda.", en: "Our classic margarita with tamarind for a sweet-and-sour, slightly tart flavour. Refreshing, with La Ofrenda's signature touch." }, precio: 6.00 },
           { id: "paloma", nombre: { es: "Paloma", en: "Paloma" }, desc: { es: "Tequila, pomelo, lima y soda.", en: "Tequila, grapefruit, lime and soda." }, precio: 6.50, visible: false, propuesta: true },
           { id: "mezcalita", nombre: { es: "Mezcalita", en: "Mezcalita" }, desc: { es: "Mezcal, lima, naranja y sal de gusano.", en: "Mezcal, lime, orange and worm salt." }, precio: 6.90, visible: false, propuesta: true }
         ]},
