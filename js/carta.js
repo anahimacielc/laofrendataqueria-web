@@ -282,6 +282,43 @@
   document.addEventListener("langchange", () => { lang = OL.get(); textosFijos(); pintar(true); });
   let tm; $("#q").addEventListener("input", e => { clearTimeout(tm); tm = setTimeout(() => { state.q = norm(e.target.value).trim(); pintar(true); }, 120); });
 
+  // ---------- SEO: la carta como datos estructurados (schema.org/Menu) para Google ----------
+  // Se genera desde carta-data.js, así que se mantiene al día sola. Solo platillos visibles.
+  function menuSchema() {
+    try {
+      if (/[?&]borrador/.test(location.search)) return;
+      const D = window.CARTA, base = "https://www.laofrendataqueria.com/";
+      const abs = u => u ? base + u.replace(/^\//, "") : undefined;
+      const ok = it => it && it.visible !== false && !it.propuesta && it.nombre;
+      const item = (it, cols) => {
+        const o = { "@type": "MenuItem", name: it.nombre.es };
+        if (it.desc && it.desc.es) o.description = it.desc.es;
+        if (it.foto) o.image = abs(it.foto);
+        if ((it.tags || []).includes("vegetariano")) o.suitableForDiet = "https://schema.org/VegetarianDiet";
+        if (typeof it.precio === "number") o.offers = { "@type": "Offer", price: it.precio.toFixed(2), priceCurrency: "EUR" };
+        else if (it.precios && it.precios.length) o.offers = it.precios.map((p, i) => ({ "@type": "Offer", name: (cols && cols[i]) || p.etiqueta, price: Number(p.precio).toFixed(2), priceCurrency: "EUR" }));
+        return o;
+      };
+      const secciones = D.categorias.map(cat => {
+        const cols = cat.columnas && cat.columnas.es;
+        const grupos = (cat.grupos || []).map(g => ({ g, items: (g.items || []).filter(ok) })).filter(x => x.items.length);
+        const sec = { "@type": "MenuSection", name: cat.nombre.es };
+        if (grupos.length > 1 || (grupos[0] && grupos[0].g.nombre)) {
+          sec.hasMenuSection = grupos.map(({ g, items }) => ({ "@type": "MenuSection", name: g.nombre ? g.nombre.es : cat.nombre.es,
+            hasMenuItem: items.map(it => item(it, (g.columnas && g.columnas.es) || cols)) }));
+        } else if (grupos[0]) sec.hasMenuItem = grupos[0].items.map(it => item(it, cols));
+        else return null;
+        return sec;
+      }).filter(Boolean);
+      const data = { "@context": "https://schema.org", "@type": "Menu", "@id": base + "carta.html#menu", name: "Carta de La Ofrenda Taquería",
+        url: base + "carta.html", inLanguage: "es", hasMenuSection: secciones,
+        mainEntityOfPage: base + "carta.html", isPartOf: { "@id": base + "#restaurante" } };
+      const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "ld-menu";
+      sc.textContent = JSON.stringify(data); document.head.appendChild(sc);
+    } catch (e) {}
+  }
+  menuSchema();
+
   textosFijos(); pintar();
   if (location.hash) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
 })();
